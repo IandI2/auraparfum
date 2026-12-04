@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>კონტაქტი — Aura Parfum</title>
+<meta name="description" content="დაგვიკავშირდით: Aura Parfum, ერეკლე II-ის გამზირი 12, თბილისი. ტელ. +995 555 00 00 00.">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="Aura Parfum — მთავარი">
+      <img src="assets/logo.png" alt="Aura Parfum">
+    </a>
+    <nav class="nav-links" aria-label="მთავარი ნავიგაცია">
+      <a href="index.html">მთავარი</a>
+      <a href="collection.html">კოლექცია</a>
+      <a href="about.html">ჩვენ შესახებ</a>
+      <a href="contact.html" class="on">კონტაქტი</a>
+    </nav>
+    <button class="cart-btn" data-open-cart>კალათა <b data-count>0</b></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <p class="eyebrow">მოგვწერეთ ან ჩამოდით</p>
+    <h1>კონტაქტი</h1>
+    <p>კითხვა არომატზე, შეკვეთაზე თუ ვიზიტზე — მოგვწერეთ და უმოკლეს დროში გიპასუხებთ.</p>
+  </div>
+
+  <section class="contact-grid">
+    <div>
+      <ul class="contact-list">
+        <li><i>ტელ.</i><a href="tel:+995555000000">+995 555 00 00 00</a></li>
+        <li><i>მის.</i><a href="mailto:hi@auraparfum.ge">hi@auraparfum.ge</a></li>
+        <li><i>მის.</i><span>ერეკლე II-ის გამზირი 12, თბილისი</span></li>
+        <li><i>სთ.</i><span>ორშაბათი–შაბათი, 11:00–19:00</span></li>
+        <li><i>კვ.</i><span>კვირას დაკეტილია</span></li>
+      </ul>
+      <p style="color:var(--muted);font-size:14px;margin-top:22px">შეკვეთის მიღების შემდეგ დაგიკავშირდებით დადასტურებისთვის. თბილისში მიწოდება 1 სამუშაო დღეში.</p>
+    </div>
+
+    <form class="form" data-contact>
+      <div class="field">
+        <label for="name">სახელი</label>
+        <input id="name" name="name" type="text" placeholder="თქვენი სახელი" required>
+      </div>
+      <div class="field">
+        <label for="phone">ტელეფონი ან ელფოსტა</label>
+        <input id="phone" name="phone" type="text" placeholder="+995 ... / name@mail.com" required>
+      </div>
+      <div class="field">
+        <label for="message">შეტყობინება</label>
+        <textarea id="message" name="message" placeholder="რა გაინტერესებთ?"></textarea>
+      </div>
+      <button class="btn" type="submit">გაგზავნა</button>
+      <p class="form-msg" data-form-msg></p>
+    </form>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="assets/logo.png" alt="Aura Parfum">
+        <p>სუნამოების პატარა ატელიე თბილისში. ბუნებრივი ინგრედიენტები, ხელით დამზადება.</p>
+      </div>
+      <nav class="footer-nav" aria-label="ფუტერის ნავიგაცია">
+        <div>
+          <b>ნავიგაცია</b>
+          <a href="index.html">მთავარი</a>
+          <a href="collection.html">კოლექცია</a>
+          <a href="about.html">ჩვენ შესახებ</a>
+          <a href="contact.html">კონტაქტი</a>
+        </div>
+        <div>
+          <b>დაგვიკავშირდით</b>
+          <a href="tel:+995555000000">+995 555 00 00 00</a>
+          <a href="mailto:hi@auraparfum.ge">hi@auraparfum.ge</a>
+          <span>ერეკლე II-ის გამზ. 12, თბილისი</span>
+        </div>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Aura Parfum — ყველა უფლება დაცულია</span>
+      <span>დამზადებულია საქართველოში</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/cart.js"></script>
+</body>
+</html>
