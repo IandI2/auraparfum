@@ -56,8 +56,8 @@
         '<ol class="pay-steps">' +
           '<li>დააკოპირეთ IBAN.</li>' +
           '<li>გადახდით თქვენს ბანკის აპლიკაციაში (BOG / TBC / სხვა).</li>' +
-          '<li>დანიშნულებაში მიუთითეთ: <b data-pay-purpose></b></li>' +
-          '<li>გადახდის შემდეგ მოგვწერეთ WhatsApp-ზე ან ტელეფონზე.</li>' +
+          '<li>დანიშნულებაში აუცილებლად დაწერეთ: <b data-pay-purpose></b> (მიუთითეთ, რომ ეს სუნამოს გადახდაა და კონკრეტულად რომელი).</li>' +
+          '<li>გადახდის შემდეგ მოგვწერეთ WhatsApp-ზე ჩეკის სქრინით.</li>' +
         '</ol>' +
         '<div class="pay-actions">' +
           '<a class="btn" data-wa href="#" target="_blank" rel="noopener">WhatsApp-ით დაწერა</a>' +
@@ -94,13 +94,14 @@
   function closeDrawer() { overlay.classList.remove("on"); drawer.classList.remove("on"); }
 
   function openPay(title, amount, purpose) {
+    var fullPurpose = "პარფიუმის გადახდა: " + purpose;
     pay.classList.add("on");
     pay.querySelector("[data-pay-product]").textContent = title;
     pay.querySelector("[data-pay-amount]").textContent = money(amount);
-    pay.querySelector("[data-pay-purpose]").textContent = purpose;
-    var text = encodeURIComponent("გამარჯობა, მინდა შევუკვეთო: " + purpose + " — " + amount + " GEL. IBAN-ზე გადახდას ვაპირებ.");
+    pay.querySelector("[data-pay-purpose]").textContent = fullPurpose;
+    var text = encodeURIComponent("გამარჯობა, მინდა შევუკვეთო: " + purpose + " — " + amount + " GEL. IBAN-ზე გადახდას ვაპირებ. დანიშნულებაში მივუთითებ: " + fullPurpose);
     pay.querySelector("[data-wa]").href = "https://wa.me/" + WA + "?text=" + text;
-    pay.querySelector("[data-pay-note]").textContent = "";
+    pay.querySelector("[data-pay-note]").textContent = "დანიშნულებაში მიუთითეთ კონკრეტული სუნამოს სახელი.";
   }
   function closePay() { pay.classList.remove("on"); }
 
