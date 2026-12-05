@@ -1,12 +1,13 @@
 /* Aura Parfum — cart + IBAN payment (no dependencies) */
 (function () {
   var IBAN = "GE48BG0000000610705641";
-  var RECEIVER = "Maksim Bespalov";
+  var RECEIVER = "Rafi Gasanovi";
+  var WA = "995571249790";
   var PRODUCTS = [
-    { id: 1, name: "Armani Acqua di Gio", price: 119, img: "assets/products/armani-acqua-di-gio.jpg", note: "100 мл" },
-    { id: 2, name: "Versace Eros", price: 119, img: "assets/products/versace-eros.jpg", note: "100 მლ" },
-    { id: 3, name: "Dior Sauvage", price: 119, img: "assets/products/dior-sauvage.jpg", note: "100 მლ" },
-    { id: 4, name: "Stronger With You Intensely", price: 79, img: "assets/products/stronger-with-you.jpg", note: "100 მლ · 1+1 აქცია" }
+    { id: 1, name: "Armani Acqua di Gio", price: 50, oldPrice: 119, img: "assets/products/armani-acqua-di-gio.jpg", note: "100 მლ" },
+    { id: 2, name: "Versace Eros", price: 50, oldPrice: 119, img: "assets/products/versace-eros.jpg", note: "100 მლ" },
+    { id: 3, name: "Dior Sauvage", price: 50, oldPrice: 119, img: "assets/products/dior-sauvage.jpg", note: "100 მლ" },
+    { id: 4, name: "Stronger With You Intensely", price: 79, oldPrice: 158, img: "assets/products/stronger-with-you.jpg", note: "100 მლ · 1+1 აქცია" }
   ];
   var KEY = "aura_cart_v2";
   var cart = {};
@@ -60,7 +61,7 @@
         '</ol>' +
         '<div class="pay-actions">' +
           '<a class="btn" data-wa href="#" target="_blank" rel="noopener">WhatsApp-ით დაწერა</a>' +
-          '<a class="btn ghost" href="tel:+995555000000">დარეკვა</a>' +
+          '<a class="btn ghost" data-tel href="tel:+995571249790">დარეკვა</a>' +
         '</div>' +
         '<p class="pay-note" data-pay-note></p>' +
       '</div>' +
@@ -68,6 +69,7 @@
   document.body.appendChild(pay);
   pay.querySelector("[data-iban]").textContent = IBAN;
   pay.querySelector("[data-recv]").textContent = RECEIVER;
+  var tel = pay.querySelector("[data-tel]"); if (tel) tel.href = "tel:+" + WA;
 
   function render() {
     var qty = totalQty();
@@ -97,7 +99,7 @@
     pay.querySelector("[data-pay-amount]").textContent = money(amount);
     pay.querySelector("[data-pay-purpose]").textContent = purpose;
     var text = encodeURIComponent("გამარჯობა, მინდა შევუკვეთო: " + purpose + " — " + amount + " GEL. IBAN-ზე გადახდას ვაპირებ.");
-    pay.querySelector("[data-wa]").href = "https://wa.me/995555000000?text=" + text;
+    pay.querySelector("[data-wa]").href = "https://wa.me/" + WA + "?text=" + text;
     pay.querySelector("[data-pay-note]").textContent = "";
   }
   function closePay() { pay.classList.remove("on"); }
