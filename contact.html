@@ -16,59 +16,57 @@
       <img src="assets/logo.png" alt="Aura Parfum">
     </a>
     <nav class="nav-links" aria-label="მთავარი ნავიგაცია">
-      <a href="index.html">მთავარი</a>
-      <a href="collection.html">კოლექცია</a>
-      <a href="about.html">ჩვენ შესახებ</a>
-      <a href="contact.html" class="on">კონტაქტი</a>
+      <a href="index.html" data-i18n="nav.home">მთავარი</a>
+      <a href="collection.html" data-i18n="nav.collection">კოლექცია</a>
+      <a href="about.html" data-i18n="nav.about">ჩვენ შესახებ</a>
+      <a href="contact.html" class="on" data-i18n="nav.contact">კონტაქტი</a>
     </nav>
-    <button class="cart-btn" data-open-cart>კალათა <b data-count>0</b></button>
+    <button class="cart-btn" data-open-cart><span data-cart-label>კალათა</span> <b data-count>0</b></button>
   </div>
 </header>
 
 <main class="wrap">
   <div class="page-head">
-    <p class="eyebrow">შეკვეთა და კონტაქტი</p>
-    <h1>კონტაქტი</h1>
-    <p>მოგვწერეთ შეკვეთისთვის ან პასუხისთვის კითხვაზე — სწრაფად გიპასუხებთ.</p>
+    <p class="eyebrow" data-i18n="contact.eyebrow">შეკვეთა და კონტაქტი</p>
+    <h1 data-i18n="contact.h1">კონტაქტი</h1>
+    <p data-i18n="contact.lead">მოგვწერეთ შეკვეთისთვის ან პასუხისთვის კითხვაზე — სწრაფად გიპასუხებთ.</p>
   </div>
 
-  <section class="contact-grid">
+  <div class="contact-grid">
     <div>
       <ul class="contact-list">
-        <li><i>ტელ.</i><a href="tel:+995571249790">+995 571 24 97 90</a></li>
-        <li><i>WA</i><a href="https://wa.me/995571249790" target="_blank" rel="noopener">WhatsApp შეტყობინება</a></li>
-        <li><i>ელფ.</i><a href="mailto:hi@auraparfum.ge">hi@auraparfum.ge</a></li>
-        <li><i>ქალ.</i><span>თბილისი, საქართველო</span></li>
+        <li><i data-i18n="contact.phone">ტელ.</i><span><a href="tel:+995571249790">+995 571 24 97 90</a></span></li>
+        <li><i data-i18n="contact.waLabel">WA</i><span><a href="https://wa.me/995571249790" target="_blank" rel="noopener" data-i18n="contact.waText">WhatsApp შეტყობინება</a></span></li>
+        <li><i data-i18n="contact.emailLabel">ელფ.</i><span><a href="mailto:auraparfum@gmail.com">auraparfum@gmail.com</a></span></li>
+        <li><i data-i18n="contact.cityLabel">ქალ.</i><span data-i18n="contact.city">თბილისი, საქართველო</span></li>
       </ul>
-
       <div class="iban-box" style="margin-top:22px">
-        <span class="iban-label">გადახდის IBAN (Bank of Georgia)</span>
-        <div class="iban-row">
-          <code class="iban">GE48BG0000000610705641</code>
-        </div>
-        <span class="iban-recv">მიმღები: Rafi Gasanovi</span>
+        <span class="iban-label" data-i18n="contact.ibanLabel">გადახდის IBAN (Bank of Georgia)</span>
+        <div class="iban-row"><code class="iban">GE48BG0000000610705641</code></div>
+        <span class="iban-recv" data-i18n="contact.receiverLabel">მიმღები: Rafi Gasanovi</span>
       </div>
-
-      <p style="color:var(--muted);font-size:14px;margin-top:16px;max-width:46ch">შეკვეთის შემდეგ გადაიხადეთ IBAN-ზე და გამოგვიგზავნეთ დადასტურება WhatsApp-ზე — სახელი, მისამართი და ჩეკის სქრინი.</p>
+      <p style="color:var(--muted);font-size:14px;margin:22px 0 0;max-width:42ch" data-i18n="contact.note">
+        შეკვეთის შემდეგ გადაიხადეთ IBAN-ზე და გამოგვიგზავნეთ დადასტურება WhatsApp-ზე — სახელი, მისამართი და ჩეკის სქრინი.
+      </p>
     </div>
 
     <form class="form" data-contact>
       <div class="field">
-        <label for="name">სახელი</label>
-        <input id="name" name="name" type="text" placeholder="თქვენი სახელი" required>
+        <label for="name" data-i18n="contact.formName">სახელი</label>
+        <input id="name" name="name" type="text" required placeholder="თქვენი სახელი" data-i18n-placeholder="contact.formNamePh">
       </div>
       <div class="field">
-        <label for="phone">ტელეფონი ან ელფოსტა</label>
-        <input id="phone" name="phone" type="text" placeholder="+995 ... / name@mail.com" required>
+        <label for="phone" data-i18n="contact.formPhone">ტელეფონი ან ელფოსტა</label>
+        <input id="phone" name="phone" type="text" required placeholder="+995 ... / name@mail.com" data-i18n-placeholder="contact.formPhonePh">
       </div>
       <div class="field">
-        <label for="message">შეტყობინება</label>
-        <textarea id="message" name="message" placeholder="რომელი სუნამო გაინტერესებთ?"></textarea>
+        <label for="msg" data-i18n="contact.formMsg">შეტყობინება</label>
+        <textarea id="msg" name="message" placeholder="რომელი სუნამო გაინტერესებთ?" data-i18n-placeholder="contact.formMsgPh"></textarea>
       </div>
-      <button class="btn" type="submit">გაგზავნა</button>
+      <button class="btn" type="submit" data-i18n="contact.send">გაგზავნა</button>
       <p class="form-msg" data-form-msg></p>
     </form>
-  </section>
+  </div>
 </main>
 
 <footer class="site-footer">
@@ -76,31 +74,32 @@
     <div class="footer-top">
       <div class="footer-brand">
         <img src="assets/logo.png" alt="Aura Parfum">
-        <p>ორიგინალური ბრენდული სუნამოები თბილისში.</p>
+        <p data-i18n="foot.tagline">ორიგინალური ბრენდული სუნამოები თბილისში.</p>
       </div>
-      <nav class="footer-nav" aria-label="ფუტერის ნავიგაცია">
+      <div class="footer-nav">
         <div>
-          <b>ნავიგაცია</b>
-          <a href="index.html">მთავარი</a>
-          <a href="collection.html">კოლექცია</a>
-          <a href="about.html">ჩვენ შესახებ</a>
-          <a href="contact.html">კონტაქტი</a>
+          <b data-i18n="foot.nav">ნავიგაცია</b>
+          <a href="collection.html" data-i18n="nav.collection">კოლექცია</a>
+          <a href="about.html" data-i18n="nav.about">ჩვენ შესახებ</a>
+          <a href="contact.html" data-i18n="nav.contact">კონტაქტი</a>
         </div>
         <div>
-          <b>დაგვიკავშირდით</b>
+          <b data-i18n="foot.contact">დაგვიკავშირდით</b>
           <a href="tel:+995571249790">+995 571 24 97 90</a>
-          <a href="https://wa.me/995571249790" target="_blank" rel="noopener">WhatsApp</a>
-          <span>თბილისი</span>
+          <a href="https://wa.me/995571249790">WhatsApp</a>
+          <a href="mailto:auraparfum@gmail.com">auraparfum@gmail.com</a>
+          <span data-i18n="foot.city">თბილისი</span>
         </div>
-      </nav>
+      </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 Aura Parfum</span>
-      <span>გადახდა IBAN-ით</span>
+      <span data-i18n="foot.rights">© 2026 Aura Parfum</span>
+      <span data-i18n="foot.pay">გადახდა IBAN-ით</span>
     </div>
   </div>
 </footer>
 
+<script src="assets/lang.js"></script>
 <script src="assets/cart.js"></script>
 </body>
 </html>

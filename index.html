@@ -16,123 +16,124 @@
       <img src="assets/logo.png" alt="Aura Parfum">
     </a>
     <nav class="nav-links" aria-label="მთავარი ნავიგაცია">
-      <a href="index.html" class="on">მთავარი</a>
-      <a href="collection.html">კოლექცია</a>
-      <a href="about.html">ჩვენ შესახებ</a>
-      <a href="contact.html">კონტაქტი</a>
+      <a href="index.html" class="on" data-i18n="nav.home">მთავარი</a>
+      <a href="collection.html" data-i18n="nav.collection">კოლექცია</a>
+      <a href="about.html" data-i18n="nav.about">ჩვენ შესახებ</a>
+      <a href="contact.html" data-i18n="nav.contact">კონტაქტი</a>
     </nav>
-    <button class="cart-btn" data-open-cart>კალათა <b data-count>0</b></button>
+    <button class="cart-btn" data-open-cart><span data-cart-label>კალათა</span> <b data-count>0</b></button>
   </div>
 </header>
 
 <main>
   <section class="wrap hero">
     <div>
-      <p class="eyebrow">Aura Parfum · თბილისი</p>
-      <h1>სუნი, რომელიც<br><em>თქვენთან რჩება.</em></h1>
-      <p>ორიგინალური ბრენდული სუნამოები — Armani, Versace, Dior. შეუკვეთეთ ონლაინ და გადაიხადეთ მარტივად IBAN-ით.</p>
+      <p class="eyebrow" data-i18n="home.eyebrow">Aura Parfum · თბილისი</p>
+      <h1 data-i18n-html="home.h1">სუნი, რომელიც<br><em>თქვენთან რჩება.</em></h1>
+      <p data-i18n="home.lead">ორიგინალური ბრენდული სუნამოები — Armani, Versace, Dior. შეუკვეთეთ ონლაინ და გადაიხადეთ მარტივად IBAN-ით.</p>
       <div class="hero-actions">
-        <a class="btn" href="collection.html">კოლექციის ნახვა</a>
-        <a class="btn ghost" href="contact.html">კონტაქტი</a>
+        <a class="btn" href="collection.html" data-i18n="home.cta1">კოლექციის ნახვა</a>
+        <a class="btn ghost" href="contact.html" data-i18n="home.cta2">კონტაქტი</a>
       </div>
     </div>
     <div class="hero-media">
-      <img src="assets/hero.jpg" alt="Aura Parfum" width="610" height="1028">
-      <span class="hero-note">ორიგინალი · 100 მლ</span>
+      <img src="assets/hero.jpg" alt="Aura Parfum perfume">
+      <div class="hero-note" data-i18n="home.note">აქცია · 100 მლ</div>
     </div>
   </section>
 
-  <section class="wrap">
-    <div class="perks">
-      <div class="perk"><b>ორიგინალური პროდუქტი</b><span>ბრენდული სუნამოები, შერჩეული ხარისხი</span></div>
-      <div class="perk"><b>მარტივი გადახდა</b><span>დააჭირეთ „ყიდვა“-ს და გადაიხადეთ IBAN-ზე</span></div>
-      <div class="perk"><b>სწრაფი კავშირი</b><span>WhatsApp / ტელეფონი შეკვეთის დასადასტურებლად</span></div>
-    </div>
+  <div class="wrap"><hr class="rule"></div>
+
+  <section class="wrap perks">
+    <div class="perk"><b data-i18n="home.p1.title">ორიგინალური პროდუქტი</b><span data-i18n="home.p1.text">ბრენდული სუნამოები, შერჩეული ხარისხი</span></div>
+    <div class="perk"><b data-i18n="home.p2.title">მარტივი გადახდა</b><span data-i18n="home.p2.text">დააჭირეთ „ყიდვა“-ს და გადაიხადეთ IBAN-ზე</span></div>
+    <div class="perk"><b data-i18n="home.p3.title">სწრაფი კავშირი</b><span data-i18n="home.p3.text">WhatsApp / ტელეფონი შეკვეთის დასადასტურებლად</span></div>
   </section>
 
-  <section class="wrap" style="padding-bottom:8px">
+  <section class="wrap" style="padding-bottom:20px">
     <div class="section-head">
-      <h2>კოლექცია</h2>
-      <a href="collection.html">ყველას ნახვა →</a>
+      <div>
+        <p class="eyebrow" data-i18n="home.collection">კოლექცია</p>
+        <h2 data-i18n="home.collection">კოლექცია</h2>
+      </div>
+      <a href="collection.html" data-i18n="home.seeAll">ყველას ნახვა →</a>
     </div>
 
-      <div class="grid">
+    <div class="grid">
       <article class="card">
         <div class="thumb">
-          <span class="badge">-58% აქცია</span>
-          <img src="assets/products/armani-acqua-di-gio.jpg" alt="Armani Acqua di Gio" loading="lazy">
+          <span class="badge" data-i18n="badge.sale58">-58% აქცია</span>
+          <img src="assets/products/armani-acqua-di-gio.jpg" alt="Armani Acqua di Gio">
         </div>
         <div class="card-body">
           <h3>Armani Acqua di Gio</h3>
-          <p class="notes">Eau de Toilette · 100 მლ · 1 ცალი</p>
-          <div class="price"><span class="old">119 ₾</span> <span class="new">50 ₾</span></div>
+          <p class="notes" data-i18n="p1.note">Eau de Toilette · 100 მლ · 1 ცალი</p>
+          <div class="price"><span class="old">119 ₾</span><span class="new">50 ₾</span></div>
           <div class="card-actions">
-            <button class="buy" data-buy="1">ყიდვა</button>
-            <button class="add" data-add="1">კალათაში</button>
+            <button class="buy" data-buy="1" data-i18n="product.buy">ყიდვა</button>
+            <button class="add" data-add="1" data-i18n="product.add">კალათაში</button>
           </div>
         </div>
       </article>
 
       <article class="card">
         <div class="thumb">
-          <span class="badge">-58% აქცია</span>
-          <img src="assets/products/versace-eros.jpg" alt="Versace Eros" loading="lazy">
+          <span class="badge" data-i18n="badge.sale58">-58% აქცია</span>
+          <img src="assets/products/versace-eros.jpg" alt="Versace Eros">
         </div>
         <div class="card-body">
           <h3>Versace Eros</h3>
-          <p class="notes">Eau de Toilette · 100 მლ · 1 ცალი</p>
-          <div class="price"><span class="old">119 ₾</span> <span class="new">50 ₾</span></div>
+          <p class="notes" data-i18n="p2.note">Eau de Toilette · 100 მლ · 1 ცალი</p>
+          <div class="price"><span class="old">119 ₾</span><span class="new">50 ₾</span></div>
           <div class="card-actions">
-            <button class="buy" data-buy="2">ყიდვა</button>
-            <button class="add" data-add="2">კალათაში</button>
+            <button class="buy" data-buy="2" data-i18n="product.buy">ყიდვა</button>
+            <button class="add" data-add="2" data-i18n="product.add">კალათაში</button>
           </div>
         </div>
       </article>
 
       <article class="card">
         <div class="thumb">
-          <span class="badge">-58% აქცია</span>
-          <img src="assets/products/dior-sauvage.jpg" alt="Dior Sauvage" loading="lazy">
+          <span class="badge" data-i18n="badge.sale58">-58% აქცია</span>
+          <img src="assets/products/dior-sauvage.jpg" alt="Dior Sauvage">
         </div>
         <div class="card-body">
           <h3>Dior Sauvage</h3>
-          <p class="notes">Eau de Parfum · 100 მლ · 1 ცალი</p>
-          <div class="price"><span class="old">119 ₾</span> <span class="new">50 ₾</span></div>
+          <p class="notes" data-i18n="p3.note">Eau de Parfum · 100 მლ · 1 ცალი</p>
+          <div class="price"><span class="old">119 ₾</span><span class="new">50 ₾</span></div>
           <div class="card-actions">
-            <button class="buy" data-buy="3">ყიდვა</button>
-            <button class="add" data-add="3">კალათაში</button>
+            <button class="buy" data-buy="3" data-i18n="product.buy">ყიდვა</button>
+            <button class="add" data-add="3" data-i18n="product.add">კალათაში</button>
           </div>
         </div>
       </article>
 
       <article class="card">
         <div class="thumb">
-          <span class="badge gold">1+1 აქცია</span>
-          <img src="assets/products/stronger-with-you.jpg" alt="Emporio Armani Stronger With You Intensely" loading="lazy">
+          <span class="badge gold" data-i18n="badge.bogo">1+1 აქცია</span>
+          <img src="assets/products/stronger-with-you.jpg" alt="Emporio Armani Stronger With You Intensely">
         </div>
         <div class="card-body">
           <h3>Stronger With You Intensely</h3>
-          <p class="notes">Emporio Armani · 100 მლ · 1+1</p>
-          <div class="price"><span class="old">158 ₾</span> <span class="new">79 ₾</span></div>
+          <p class="notes" data-i18n="p4.note">Emporio Armani · 100 მლ · 1+1</p>
+          <div class="price"><span class="old">158 ₾</span><span class="new">79 ₾</span></div>
           <div class="card-actions">
-            <button class="buy" data-buy="4">ყიდვა</button>
-            <button class="add" data-add="4">კალათაში</button>
+            <button class="buy" data-buy="4" data-i18n="product.buy">ყიდვა</button>
+            <button class="add" data-add="4" data-i18n="product.add">კალათაში</button>
           </div>
         </div>
       </article>
     </div>
   </section>
 
-  <section class="wrap">
-    <div class="brand-strip">
-      <blockquote>
-        „სუნამო არის ხელწერა, რომელსაც სხვები კითხულობენ.“
-        <span>Aura Parfum</span>
-      </blockquote>
-      <div>
-        <p>აირჩიეთ თქვენი სუნამო, დააჭირეთ „ყიდვა“-ს და გადაიხადეთ უსაფრთხოდ IBAN გადმორიცხვით. შეკვეთის დასადასტურებლად მოგვწერეთ WhatsApp-ზე.</p>
-        <a class="btn ghost" href="contact.html">დაგვიკავშირდით</a>
-      </div>
+  <section class="wrap brand-strip">
+    <blockquote>
+      <span class="qtext" data-i18n="home.quote">„სუნამო არის ხელწერა, რომელსაც სხვები კითხულობენ.“</span>
+      <span class="byline" data-i18n="home.quoteBy">Aura Parfum</span>
+    </blockquote>
+    <div>
+      <p data-i18n="home.quoteText">აირჩიეთ თქვენი სუნამო, დააჭირეთ „ყიდვა“-ს და გადაიხადეთ უსაფრთხოდ IBAN გადმორიცხვით. შეკვეთის დასადასტურებლად მოგვწერეთ WhatsApp-ზე.</p>
+      <a class="btn ghost" href="contact.html" data-i18n="home.quoteCta">დაგვიკავშირდით</a>
     </div>
   </section>
 </main>
@@ -142,31 +143,32 @@
     <div class="footer-top">
       <div class="footer-brand">
         <img src="assets/logo.png" alt="Aura Parfum">
-        <p>ორიგინალური ბრენდული სუნამოები თბილისში.</p>
+        <p data-i18n="foot.tagline">ორიგინალური ბრენდული სუნამოები თბილისში.</p>
       </div>
-      <nav class="footer-nav" aria-label="ფუტერის ნავიგაცია">
+      <div class="footer-nav">
         <div>
-          <b>ნავიგაცია</b>
-          <a href="index.html">მთავარი</a>
-          <a href="collection.html">კოლექცია</a>
-          <a href="about.html">ჩვენ შესახებ</a>
-          <a href="contact.html">კონტაქტი</a>
+          <b data-i18n="foot.nav">ნავიგაცია</b>
+          <a href="collection.html" data-i18n="nav.collection">კოლექცია</a>
+          <a href="about.html" data-i18n="nav.about">ჩვენ შესახებ</a>
+          <a href="contact.html" data-i18n="nav.contact">კონტაქტი</a>
         </div>
         <div>
-          <b>დაგვიკავშირდით</b>
+          <b data-i18n="foot.contact">დაგვიკავშირდით</b>
           <a href="tel:+995571249790">+995 571 24 97 90</a>
-          <a href="https://wa.me/995571249790" target="_blank" rel="noopener">WhatsApp</a>
-          <span>თბილისი</span>
+          <a href="https://wa.me/995571249790">WhatsApp</a>
+          <a href="mailto:auraparfum@gmail.com">auraparfum@gmail.com</a>
+          <span data-i18n="foot.city">თბილისი</span>
         </div>
-      </nav>
+      </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 Aura Parfum</span>
-      <span>გადახდა IBAN-ით</span>
+      <span data-i18n="foot.rights">© 2026 Aura Parfum</span>
+      <span data-i18n="foot.pay">გადახდა IBAN-ით</span>
     </div>
   </div>
 </footer>
 
+<script src="assets/lang.js"></script>
 <script src="assets/cart.js"></script>
 </body>
 </html>

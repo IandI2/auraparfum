@@ -140,7 +140,8 @@ img{display:block;max-width:100%}
   padding:46px 0;margin:56px 0;
 }
 .brand-strip blockquote{margin:0;font-size:clamp(20px,2.4vw,27px);line-height:1.4;font-weight:400}
-.brand-strip blockquote span{display:block;margin-top:14px;font-size:13px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.brand-strip blockquote .qtext{display:block}
+.brand-strip blockquote .byline{display:block;margin-top:14px;font-size:13px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
 .brand-strip p{color:var(--muted);margin:0 0 16px;max-width:44ch}
 
 /* ---------- about ---------- */
@@ -300,4 +301,24 @@ img{display:block;max-width:100%}
   .cart-btn{padding:8px 12px;font-size:13px;gap:6px}
   .hero h1{font-size:30px}
   .card-actions{flex-direction:column}
+}
+
+/* ---------- language switcher ---------- */
+.lang-switch{
+  position:fixed;right:16px;bottom:16px;z-index:80;
+  display:flex;gap:4px;padding:5px;
+  background:rgba(250,248,244,.96);border:1px solid var(--line);
+  border-radius:999px;box-shadow:0 10px 28px -18px rgba(0,0,0,.35);
+  backdrop-filter:blur(8px);
+}
+.lang-switch button{
+  border:0;background:transparent;color:var(--muted);
+  font-size:11px;letter-spacing:.06em;padding:7px 10px;border-radius:999px;
+  transition:.2s;min-width:38px;
+}
+.lang-switch button:hover{color:var(--ink)}
+.lang-switch button.active{background:var(--ink);color:#fff}
+@media(max-width:520px){
+  .lang-switch{right:12px;bottom:12px}
+  .lang-switch button{padding:7px 9px;min-width:34px}
 }

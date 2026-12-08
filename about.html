@@ -16,61 +16,61 @@
       <img src="assets/logo.png" alt="Aura Parfum">
     </a>
     <nav class="nav-links" aria-label="მთავარი ნავიგაცია">
-      <a href="index.html">მთავარი</a>
-      <a href="collection.html">კოლექცია</a>
-      <a href="about.html" class="on">ჩვენ შესახებ</a>
-      <a href="contact.html">კონტაქტი</a>
+      <a href="index.html" data-i18n="nav.home">მთავარი</a>
+      <a href="collection.html" data-i18n="nav.collection">კოლექცია</a>
+      <a href="about.html" class="on" data-i18n="nav.about">ჩვენ შესახებ</a>
+      <a href="contact.html" data-i18n="nav.contact">კონტაქტი</a>
     </nav>
-    <button class="cart-btn" data-open-cart>კალათა <b data-count>0</b></button>
+    <button class="cart-btn" data-open-cart><span data-cart-label>კალათა</span> <b data-count>0</b></button>
   </div>
 </header>
 
 <main>
   <div class="wrap page-head">
-    <p class="eyebrow">Aura Parfum · თბილისი</p>
-    <h1>ჩვენ შესახებ</h1>
-    <p>Aura Parfum — ორიგინალური ბრენდული სუნამოები მარტივი ონლაინ შეკვეთით.</p>
+    <p class="eyebrow" data-i18n="about.eyebrow">Aura Parfum · თბილისი</p>
+    <h1 data-i18n="about.h1">ჩვენ შესახებ</h1>
+    <p data-i18n="about.lead">Aura Parfum — ორიგინალური ბრენდული სუნამოები მარტივი ონლაინ შეკვეთით.</p>
   </div>
 
   <section class="wrap about-grid">
-    <img src="assets/hero.jpg" alt="Aura Parfum" width="610" height="1028">
+    <img src="assets/hero.jpg" alt="Aura Parfum">
     <div>
-      <h2>ბრენდული სუნამო, მარტივი შეკვეთა</h2>
-      <p>Aura Parfum გთავაზობთ პოპულარულ ორიგინალურ სუნამოებს — Armani, Versace, Dior.</p>
-      <p>ვირჩევთ არომატებს, რომლებსაც ნამდვილად აქვს ხასიათი: სუფთა, გამორჩეული და დასამახსოვრებელი სუნი ყოველდღისთვისაც და განსაკუთრებული საღამოსთვისაც.</p>
-      <p>შეკვეთა შეგიძლიათ პირდაპირ საიტიდან — დააჭირეთ „ყიდვა“-ს, გადაიხადეთ IBAN-ით და მოგვწერეთ დასადასტურებლად.</p>
-      <a class="btn" href="collection.html">კოლექციის ნახვა</a>
+      <h2 data-i18n="about.h2">ბრენდული სუნამო, მარტივი შეკვეთა</h2>
+      <p data-i18n="about.p1">Aura Parfum გთავაზობთ პოპულარულ ორიგინალურ სუნამოებს — Armani, Versace, Dior.</p>
+      <p data-i18n="about.p2">ვირჩევთ არომატებს, რომლებსაც ნამდვილად აქვს ხასიათი: სუფთა, გამორჩეული და დასამახსოვრებელი სუნი ყოველდღისთვისაც და განსაკუთრებული საღამოსთვისაც.</p>
+      <p data-i18n="about.p3">შეკვეთა შეგიძლიათ პირდაპირ საიტიდან — დააჭირეთ „ყიდვა“-ს, გადაიხადეთ IBAN-ით და მოგვწერეთ დასადასტურებლად.</p>
+      <p style="margin-top:22px"><a class="btn" href="collection.html" data-i18n="about.cta">კოლექციის ნახვა</a></p>
     </div>
   </section>
 
-  <section class="wrap values">
+  <div class="wrap"><hr class="rule"></div>
+
+  <section class="wrap values" style="padding-top:44px">
     <div class="value">
       <i></i>
-      <b>ორიგინალური ბრენდები</b>
-      <p>Armani, Versace, Dior — ცნობილი და მოთხოვნადი არომატები.</p>
+      <b data-i18n="about.v1t">ორიგინალური ბრენდები</b>
+      <p data-i18n="about.v1p">Armani, Versace, Dior — ცნობილი და მოთხოვნადი არომატები.</p>
     </div>
     <div class="value">
       <i></i>
-      <b>მარტივი გადახდა</b>
-      <p>დააჭირეთ „ყიდვა“-ს — IBAN ავტომატურად გამოჩნდება და ერთი დაჭერით კოპირდება.</p>
+      <b data-i18n="about.v2t">მარტივი გადახდა</b>
+      <p data-i18n="about.v2p">დააჭირეთ „ყიდვა“-ს — IBAN ავტომატურად გამოჩნდება და ერთი დაჭერით კოპირდება.</p>
     </div>
     <div class="value">
       <i></i>
-      <b>სწრაფი კომუნიკაცია</b>
-      <p>გადახდის შემდეგ მოგვწერეთ WhatsApp-ზე ან დაგვირეკეთ — სწრაფად ვადასტურებთ შეკვეთას.</p>
+      <b data-i18n="about.v3t">სწრაფი კომუნიკაცია</b>
+      <p data-i18n="about.v3p">გადახდის შემდეგ მოგვწერეთ WhatsApp-ზე (+995 571 24 97 90) — სწრაფად ვადასტურებთ შეკვეთას.</p>
     </div>
   </section>
 
-  <section class="wrap">
-    <div class="brand-strip" style="margin-top:0">
-      <blockquote>
-        „აირჩიეთ სუნი, რომელიც თქვენ გიხდებათ.“
-        <span>Aura Parfum</span>
-      </blockquote>
-      <div>
-        <p>გაქვს შეკითხვა არომატზე? მოგვწერეთ და დაგეხმარებით არჩევანში.</p>
-        <a class="btn ghost" href="contact.html">დაგვიკავშირდით</a>
-      </div>
+  <section class="wrap brand-strip">
+    <blockquote>
+      <span class="qtext" data-i18n="about.quote">„აირჩიეთ სუნი, რომელიც თქვენ გიხდებათ.“</span>
+      <span class="byline" data-i18n="about.quoteBy">Aura Parfum</span>
+    </blockquote>
+    <div>
+      <p data-i18n="about.quoteText">გაქვს შეკითხვა არომატზე? მოგვწერეთ და დაგეხმარებით არჩევანში.</p>
+      <a class="btn ghost" href="contact.html" data-i18n="about.quoteCta">დაგვიკავშირდით</a>
     </div>
   </section>
 </main>
@@ -80,31 +80,32 @@
     <div class="footer-top">
       <div class="footer-brand">
         <img src="assets/logo.png" alt="Aura Parfum">
-        <p>ორიგინალური ბრენდული სუნამოები თბილისში.</p>
+        <p data-i18n="foot.tagline">ორიგინალური ბრენდული სუნამოები თბილისში.</p>
       </div>
-      <nav class="footer-nav" aria-label="ფუტერის ნავიგაცია">
+      <div class="footer-nav">
         <div>
-          <b>ნავიგაცია</b>
-          <a href="index.html">მთავარი</a>
-          <a href="collection.html">კოლექცია</a>
-          <a href="about.html">ჩვენ შესახებ</a>
-          <a href="contact.html">კონტაქტი</a>
+          <b data-i18n="foot.nav">ნავიგაცია</b>
+          <a href="collection.html" data-i18n="nav.collection">კოლექცია</a>
+          <a href="about.html" data-i18n="nav.about">ჩვენ შესახებ</a>
+          <a href="contact.html" data-i18n="nav.contact">კონტაქტი</a>
         </div>
         <div>
-          <b>დაგვიკავშირდით</b>
+          <b data-i18n="foot.contact">დაგვიკავშირდით</b>
           <a href="tel:+995571249790">+995 571 24 97 90</a>
-          <a href="https://wa.me/995571249790" target="_blank" rel="noopener">WhatsApp</a>
-          <span>თბილისი</span>
+          <a href="https://wa.me/995571249790">WhatsApp</a>
+          <a href="mailto:auraparfum@gmail.com">auraparfum@gmail.com</a>
+          <span data-i18n="foot.city">თბილისი</span>
         </div>
-      </nav>
+      </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 Aura Parfum</span>
-      <span>გადახდა IBAN-ით</span>
+      <span data-i18n="foot.rights">© 2026 Aura Parfum</span>
+      <span data-i18n="foot.pay">გადახდა IBAN-ით</span>
     </div>
   </div>
 </footer>
 
+<script src="assets/lang.js"></script>
 <script src="assets/cart.js"></script>
 </body>
 </html>
