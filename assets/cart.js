@@ -4,10 +4,10 @@
   var RECEIVER = "Rafi Gasanovi";
   var WA = "995571249790";
   var PRODUCTS = [
-    { id: 1, name: "Armani Acqua di Gio", price: 50, oldPrice: 119, img: "assets/products/armani-acqua-di-gio.jpg", note: "100 ml" },
-    { id: 2, name: "Versace Eros", price: 50, oldPrice: 119, img: "assets/products/versace-eros.jpg", note: "100 ml" },
-    { id: 3, name: "Dior Sauvage", price: 50, oldPrice: 119, img: "assets/products/dior-sauvage.jpg", note: "100 ml" },
-    { id: 4, name: "Stronger With You Intensely", price: 79, oldPrice: 158, img: "assets/products/stronger-with-you.jpg", note: "100 ml" }
+    { id: 1, name: "Armani Acqua di Gio", price: 50, oldPrice: 119, img: "assets/products/armani-acqua-di-gio.jpg?v=2", note: "100 ml" },
+    { id: 2, name: "Versace Eros", price: 50, oldPrice: 119, img: "assets/products/versace-eros.jpg?v=2", note: "100 ml" },
+    { id: 3, name: "Dior Sauvage", price: 50, oldPrice: 119, img: "assets/products/dior-sauvage.jpg?v=2", note: "100 ml" },
+    { id: 4, name: "Stronger With You Intensely", price: 79, oldPrice: 158, img: "assets/products/stronger-with-you.jpg?v=2", note: "100 ml" }
   ];
   var KEY = "aura_cart_v2";
   var cart = {};
