@@ -75,6 +75,32 @@
       '</div>' +
     '</div>';
   document.body.appendChild(pay);
+
+  /* --- image lightbox --- */
+  var lightbox = document.createElement("div");
+  lightbox.className = "lightbox";
+  lightbox.innerHTML =
+    '<div class="lightbox-inner" role="dialog" aria-modal="true" aria-label="Image preview">' +
+      '<button class="lightbox-close" data-close-lightbox aria-label="Close">×</button>' +
+      '<img class="lightbox-img" data-lightbox-img src="" alt="">' +
+      '<div class="lightbox-cap" data-lightbox-cap></div>' +
+    '</div>';
+  document.body.appendChild(lightbox);
+
+  function openLightbox(src, alt) {
+    var img = lightbox.querySelector("[data-lightbox-img]");
+    img.src = src;
+    img.alt = alt || "";
+    lightbox.querySelector("[data-lightbox-cap]").textContent = alt || "";
+    lightbox.classList.add("on");
+    document.body.style.overflow = "hidden";
+  }
+  function closeLightbox() {
+    lightbox.classList.remove("on");
+    document.body.style.overflow = "";
+    var img = lightbox.querySelector("[data-lightbox-img]");
+    img.src = "";
+  }
   pay.querySelector("[data-iban]").textContent = IBAN;
   pay.querySelector("[data-recv]").textContent = RECEIVER;
   var tel = pay.querySelector("[data-tel]"); if (tel) tel.href = "tel:+" + WA;
@@ -175,6 +201,9 @@
     if (e.target.closest("[data-open-cart]")) { openDrawer(); return; }
     if (e.target.closest("[data-close-cart]")) { closeDrawer(); return; }
     if (e.target.closest("[data-close-pay]") || e.target === pay) { closePay(); return; }
+    if (e.target.closest("[data-close-lightbox]") || e.target === lightbox) { closeLightbox(); return; }
+    var zoomImg = e.target.closest(".thumb img");
+    if (zoomImg) { openLightbox(zoomImg.currentSrc || zoomImg.src, zoomImg.alt); return; }
     var rm = e.target.closest("[data-rm]");
     if (rm) { delete cart[rm.getAttribute("data-rm")]; save(); render(); return; }
     if (e.target.closest("[data-copy-iban]")) { copyIban(e.target.closest("[data-copy-iban]")); return; }
@@ -189,7 +218,7 @@
     }
   });
 
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closePay(); closeDrawer(); } });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closeLightbox(); closePay(); closeDrawer(); } });
 
   var form = document.querySelector("form[data-contact]");
   if (form) {
