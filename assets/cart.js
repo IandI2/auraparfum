@@ -4,10 +4,10 @@
   var RECEIVER = "Rafi Gasanovi";
   var WA = "995571249790";
   var PRODUCTS = [
-    { id: 1, name: "Armani Acqua di Gio", price: 50, oldPrice: 119, img: "assets/products/armani-acqua-di-gio.jpg?v=4", note: "100 ml" },
-    { id: 2, name: "Versace Eros", price: 50, oldPrice: 119, img: "assets/products/versace-eros.jpg?v=4", note: "100 ml" },
-    { id: 3, name: "Dior Sauvage", price: 50, oldPrice: 119, img: "assets/products/dior-sauvage.jpg?v=4", note: "100 ml" },
-    { id: 4, name: "Stronger With You Intensely", price: 79, oldPrice: 158, img: "assets/products/stronger-with-you.jpg?v=4", note: "100 ml" }
+    { id: 1, name: "Armani Acqua di Gio", price: 50, oldPrice: 119, img: "assets/products/armani-acqua-di-gio.jpg?v=4", noteKey: "p1.note", badgeKey: "badge.sale58" },
+    { id: 2, name: "Versace Eros", price: 50, oldPrice: 119, img: "assets/products/versace-eros.jpg?v=4", noteKey: "p2.note", badgeKey: "badge.sale58" },
+    { id: 3, name: "Dior Sauvage", price: 50, oldPrice: 119, img: "assets/products/dior-sauvage.jpg?v=4", noteKey: "p3.note", badgeKey: "badge.sale58" },
+    { id: 4, name: "Stronger With You Intensely", price: 79, oldPrice: 158, img: "assets/products/stronger-with-you.jpg?v=4", noteKey: "p4.note", badgeKey: "badge.bogo" }
   ];
   var KEY = "aura_cart_v2";
   var cart = {};
@@ -75,35 +75,62 @@
       '</div>' +
     '</div>';
   document.body.appendChild(pay);
-
-  /* --- image lightbox --- */
-  var lightbox = document.createElement("div");
-  lightbox.className = "lightbox";
-  lightbox.innerHTML =
-    '<div class="lightbox-inner" role="dialog" aria-modal="true" aria-label="Image preview">' +
-      '<button class="lightbox-close" data-close-lightbox aria-label="Close">×</button>' +
-      '<img class="lightbox-img" data-lightbox-img src="" alt="">' +
-      '<div class="lightbox-cap" data-lightbox-cap></div>' +
-    '</div>';
-  document.body.appendChild(lightbox);
-
-  function openLightbox(src, alt) {
-    var img = lightbox.querySelector("[data-lightbox-img]");
-    img.src = src;
-    img.alt = alt || "";
-    lightbox.querySelector("[data-lightbox-cap]").textContent = alt || "";
-    lightbox.classList.add("on");
-    document.body.style.overflow = "hidden";
-  }
-  function closeLightbox() {
-    lightbox.classList.remove("on");
-    document.body.style.overflow = "";
-    var img = lightbox.querySelector("[data-lightbox-img]");
-    img.src = "";
-  }
   pay.querySelector("[data-iban]").textContent = IBAN;
   pay.querySelector("[data-recv]").textContent = RECEIVER;
   var tel = pay.querySelector("[data-tel]"); if (tel) tel.href = "tel:+" + WA;
+
+  /* --- product modal --- */
+  var pmodal = document.createElement("div");
+  pmodal.className = "pmodal";
+  pmodal.innerHTML =
+    '<div class="pmodal-card" role="dialog" aria-modal="true" aria-label="Product">' +
+      '<button class="pmodal-close" data-close-pmodal aria-label="Close">×</button>' +
+      '<div class="pmodal-media"><img class="pmodal-img" data-pmodal-img src="" alt=""></div>' +
+      '<div class="pmodal-body">' +
+        '<p class="eyebrow">Aura Parfum</p>' +
+        '<h2 class="pmodal-title" data-pmodal-title></h2>' +
+        '<p class="pmodal-note" data-pmodal-note></p>' +
+        '<div class="pmodal-price"><span class="old" data-pmodal-old></span><span class="new" data-pmodal-new></span></div>' +
+        '<div class="pmodal-badge" data-pmodal-badge></div>' +
+        '<div class="pmodal-actions">' +
+          '<button class="btn" data-pmodal-buy></button>' +
+          '<button class="btn ghost" data-pmodal-add></button>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  document.body.appendChild(pmodal);
+  var currentProductId = null;
+
+  function openProduct(id) {
+    var p = find(id);
+    if (!p) return;
+    currentProductId = id;
+    pmodal.querySelector("[data-pmodal-img]").src = p.img;
+    pmodal.querySelector("[data-pmodal-img]").alt = p.name;
+    pmodal.querySelector("[data-pmodal-title]").textContent = p.name;
+    pmodal.querySelector("[data-pmodal-note]").textContent = tr(p.noteKey, "100 ml");
+    pmodal.querySelector("[data-pmodal-old]").textContent = p.oldPrice + " ₾";
+    pmodal.querySelector("[data-pmodal-new]").textContent = p.price + " ₾";
+    var badge = pmodal.querySelector("[data-pmodal-badge]");
+    badge.textContent = tr(p.badgeKey, "");
+    badge.className = "pmodal-badge" + (p.badgeKey === "badge.bogo" ? " gold" : "");
+    var buyBtn = pmodal.querySelector("[data-pmodal-buy]");
+    var addBtn = pmodal.querySelector("[data-pmodal-add]");
+    buyBtn.setAttribute("data-buy", p.id);
+    addBtn.setAttribute("data-add", p.id);
+    buyBtn.textContent = tr("product.buy", "Buy");
+    addBtn.textContent = tr("product.add", "Add to cart");
+    pmodal.classList.add("on");
+    document.body.style.overflow = "hidden";
+  }
+  function closeProduct() {
+    pmodal.classList.remove("on");
+    document.body.style.overflow = "";
+    currentProductId = null;
+  }
+  function refreshProduct() {
+    if (currentProductId && pmodal.classList.contains("on")) openProduct(currentProductId);
+  }
 
   function applyI18n() {
     overlay.querySelector("[data-cart-title]").textContent = tr("cart.title", "Cart");
@@ -131,6 +158,7 @@
     document.querySelectorAll("[data-buy]").forEach(function (btn) {
       btn.textContent = tr("product.buy", "Buy");
     });
+    refreshProduct();
   }
 
   function render() {
@@ -201,9 +229,7 @@
     if (e.target.closest("[data-open-cart]")) { openDrawer(); return; }
     if (e.target.closest("[data-close-cart]")) { closeDrawer(); return; }
     if (e.target.closest("[data-close-pay]") || e.target === pay) { closePay(); return; }
-    if (e.target.closest("[data-close-lightbox]") || e.target === lightbox) { closeLightbox(); return; }
-    var zoomImg = e.target.closest(".thumb img");
-    if (zoomImg) { openLightbox(zoomImg.currentSrc || zoomImg.src, zoomImg.alt); return; }
+    if (e.target.closest("[data-close-pmodal]") || e.target === pmodal) { closeProduct(); return; }
     var rm = e.target.closest("[data-rm]");
     if (rm) { delete cart[rm.getAttribute("data-rm")]; save(); render(); return; }
     if (e.target.closest("[data-copy-iban]")) { copyIban(e.target.closest("[data-copy-iban]")); return; }
@@ -216,9 +242,20 @@
       openPay(tr("pay.order","Your order"), sum, names);
       return;
     }
+
+    // open product modal when clicking a card (image or body), but not buttons
+    var card = e.target.closest(".card");
+    if (card) {
+      var btn = card.querySelector("[data-buy]");
+      if (btn) {
+        var cid = +btn.getAttribute("data-buy");
+        if (cid) openProduct(cid);
+      }
+      return;
+    }
   });
 
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closeLightbox(); closePay(); closeDrawer(); } });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closeProduct(); closePay(); closeDrawer(); } });
 
   var form = document.querySelector("form[data-contact]");
   if (form) {

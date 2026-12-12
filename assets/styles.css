@@ -99,13 +99,14 @@ img{display:block;max-width:100%}
 .card{
   background:var(--panel);border:1px solid var(--line);border-radius:18px;
   overflow:hidden;display:flex;flex-direction:column;transition:transform .25s, box-shadow .25s;
+  cursor:pointer;
 }
 .card:hover{transform:translateY(-3px);box-shadow:0 22px 42px -32px rgba(60,45,20,.55)}
 .thumb{
   position:relative;aspect-ratio:4/5;overflow:hidden;
   background:#ece6dc;
 }
-.thumb img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform .35s;cursor:zoom-in}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform .35s}
 .card:hover .thumb img{transform:scale(1.02)}
 .badge{
   position:absolute;top:12px;left:12px;font-size:11px;letter-spacing:.08em;
@@ -227,35 +228,56 @@ img{display:block;max-width:100%}
 .drawer-foot .btn{width:100%}
 .drawer-msg{font-size:13px;color:var(--gold);min-height:18px;margin:10px 0 0}
 
-/* ---------- image lightbox ---------- */
-.lightbox{
-  position:fixed;inset:0;background:rgba(20,18,16,.72);
-  opacity:0;pointer-events:none;transition:.25s;z-index:90;
+/* ---------- product modal ---------- */
+.pmodal{
+  position:fixed;inset:0;background:rgba(20,18,16,.55);
+  opacity:0;pointer-events:none;transition:.25s;z-index:75;
   display:flex;align-items:center;justify-content:center;padding:24px;
 }
-.lightbox.on{opacity:1;pointer-events:auto}
-.lightbox-inner{position:relative;max-width:min(920px,96vw);max-height:92vh;display:flex;flex-direction:column;align-items:center}
-.lightbox-img{
-  display:block;max-width:min(920px,96vw);max-height:82vh;width:auto;height:auto;
-  border-radius:14px;box-shadow:0 30px 90px -20px rgba(0,0,0,.6);background:#ece6dc;
+.pmodal.on{opacity:1;pointer-events:auto}
+.pmodal-card{
+  position:relative;width:min(1080px,96vw);max-height:92vh;overflow:auto;
+  background:var(--bg);border:1px solid var(--line);border-radius:24px;
+  box-shadow:0 30px 90px -28px rgba(0,0,0,.55);
+  display:grid;grid-template-columns:1.15fr .85fr;
 }
-.lightbox-cap{margin-top:12px;color:#f3eee8;font-size:14px;letter-spacing:.02em;text-align:center}
-.lightbox-close{
-  position:absolute;top:-14px;right:-14px;width:40px;height:40px;border-radius:50%;
-  border:1px solid rgba(255,255,255,.25);background:rgba(27,25,23,.75);color:#fff;
+.pmodal-close{
+  position:absolute;top:14px;right:14px;z-index:2;width:42px;height:42px;border-radius:50%;
+  border:1px solid var(--line);background:rgba(250,248,244,.92);color:var(--ink);
   font-size:24px;line-height:1;display:grid;place-items:center;cursor:pointer;
 }
-.lightbox-close:hover{background:rgba(27,25,23,.95)}
-@media(max-width:600px){
-  .lightbox{padding:14px}
-  .lightbox-close{top:-10px;right:-6px}
-  .lightbox-img{max-height:78vh}
+.pmodal-close:hover{background:#fff}
+.pmodal-media{background:#ece6dc;min-height:420px}
+.pmodal-img{width:100%;height:100%;min-height:420px;object-fit:cover;display:block}
+.pmodal-body{padding:42px 36px;display:flex;flex-direction:column;justify-content:center}
+.pmodal-title{font-size:clamp(28px,3.4vw,42px);font-weight:400;line-height:1.15;margin:0 0 10px}
+.pmodal-note{color:var(--muted);margin:0 0 18px;font-size:16px}
+.pmodal-price{display:flex;align-items:baseline;gap:12px;font-size:34px;margin:0 0 14px}
+.pmodal-price .old{font-size:20px;color:#a8a29a;text-decoration:line-through;text-decoration-color:#c9a3a3}
+.pmodal-price .new{color:#9a3d2f}
+.pmodal-badge{
+  display:inline-flex;align-self:flex-start;margin-bottom:26px;
+  font-size:12px;letter-spacing:.08em;color:#fff;background:var(--ink);
+  border-radius:999px;padding:6px 12px;
+}
+.pmodal-badge.gold{background:var(--gold)}
+.pmodal-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:auto}
+.pmodal-actions .btn{min-width:160px}
+@media(max-width:900px){
+  .pmodal-card{grid-template-columns:1fr;max-height:94vh}
+  .pmodal-media,.pmodal-img{min-height:52vh}
+  .pmodal-body{padding:24px 20px 28px}
+}
+@media(max-width:520px){
+  .pmodal{padding:10px}
+  .pmodal-media,.pmodal-img{min-height:46vh}
+  .pmodal-actions .btn{flex:1}
 }
 
 /* ---------- payment modal ---------- */
 .pay-overlay{
   position:fixed;inset:0;background:rgba(27,25,23,.42);
-  opacity:0;pointer-events:none;transition:.25s;z-index:70;
+  opacity:0;pointer-events:none;transition:.25s;z-index:90;
   display:flex;align-items:center;justify-content:center;padding:20px;
 }
 .pay-overlay.on{opacity:1;pointer-events:auto}
