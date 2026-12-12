@@ -105,7 +105,7 @@ img{display:block;max-width:100%}
   position:relative;aspect-ratio:4/5;overflow:hidden;
   background:#ece6dc;
 }
-.thumb img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform .35s}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:center 35%;display:block;transition:transform .35s}
 .card:hover .thumb img{transform:scale(1.02)}
 .badge{
   position:absolute;top:12px;left:12px;font-size:11px;letter-spacing:.08em;
@@ -216,7 +216,7 @@ img{display:block;max-width:100%}
 .drawer-empty{color:var(--muted);font-size:14px;padding:26px 0}
 .line-item{display:flex;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);font-size:14px;align-items:flex-start}
 .line-left{display:flex;gap:12px;align-items:flex-start}
-.line-thumb{width:52px;height:52px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:8px;flex:0 0 52px}
+.line-thumb{width:52px;height:52px;object-fit:cover;background:#ece6dc;border:1px solid var(--line);border-radius:8px;flex:0 0 52px}
 .line-item small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
 .line-item .right{text-align:right;white-space:nowrap}
 .line-item .rm{background:none;border:0;padding:0;margin-top:4px;font-size:12px;color:var(--muted);text-decoration:underline}
